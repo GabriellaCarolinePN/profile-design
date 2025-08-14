@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gabriella Caroline PN - UI Designer Portfolio</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: #fafafa;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Navigation */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        padding: 1rem 0;
+        border-bottom: 1px solid #e1e5e9;
+      }
+
+      nav .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #6366f1;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #64748b;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: #6366f1;
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-align: center;
+      }
+
+      .hero-content h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        opacity: 0;
+        animation: fadeInUp 1s ease forwards;
+      }
+
+      .hero-content p {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+        opacity: 0;
+        animation: fadeInUp 1s ease 0.2s forwards;
+      }
+
+      .cta-button {
+        display: inline-block;
+        background: white;
+        color: #6366f1;
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        opacity: 0;
+        animation: fadeInUp 1s ease 0.4s forwards;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Carousel */
+      .carousel {
+        position: relative;
+        max-width: 100%;
+        overflow: hidden;
+      }
+
+      .carousel-track {
+        display: flex;
+        transition: transform 0.5s ease-in-out;
+      }
+
+      .carousel-slide {
+        min-width: 100%;
+        box-sizing: border-box;
+      }
+
+      .carousel-slide img {
+        width: 100%;
+        display: block;
+      }
+
+      .carousel-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: rgba(0, 0, 0, 0.5);
+        color: #fff;
+        border: none;
+        padding: 10px;
+        cursor: pointer;
+        font-size: 2rem;
+      }
+
+      .carousel-btn.prev {
+        left: 10px;
+      }
+      .carousel-btn.next {
+        right: 10px;
+      }
+
+      /* Section Styling */
+      section {
+        padding: 5rem 0;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 3rem;
+        color: #1e293b;
+      }
+
+      /* About Section */
+      .about {
+        background: white;
+      }
+
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .about-image {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #6366f1, #8b5cf6);
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+        color: white;
+      }
+
+      .about-text h3 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        color: #1e293b;
+      }
+
+      .about-text p {
+        color: #64748b;
+        margin-bottom: 1.5rem;
+      }
+
+      .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .skill-tag {
+        background: #f1f5f9;
+        color: #475569;
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+
+      /* Portofolio Section */
+      .portofolio {
+        background: #f8fafc;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+      }
+
+      .project-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .project-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .project-image {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 3rem;
+      }
+
+      .project-content {
+        padding: 1.5rem;
+      }
+
+      .project-content h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: #1e293b;
+      }
+
+      .project-content p {
+        color: #64748b;
+        margin-bottom: 1rem;
+      }
+
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .project-tag {
+        background: #e2e8f0;
+        color: #475569;
+        padding: 0.25rem 0.75rem;
+        border-radius: 15px;
+        font-size: 0.8rem;
+      }
+
+      /* Portfolio Button Style */
+      .project-link-btn {
+        display: inline-block;
+        background: #6366f1;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        margin-top: 10px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background 0.3s ease;
+      }
+
+      .project-link-btn:hover {
+        background: #4f46e5;
+      }
+
+      /* Contact Section */
+      .contact {
+        background: white;
+        text-align: center;
+      }
+
+      .contact-content {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .contact-links {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .contact-link {
+        display: inline-block;
+        background: #6366f1;
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background 0.3s ease;
+      }
+
+      .contact-link:hover {
+        background: #4f46e5;
+      }
+
+      /* Footer */
+      footer {
+        background: #1e293b;
+        color: white;
+        text-align: center;
+        padding: 2rem 0;
+      }
+
+      /* Animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero-content h1 {
+          font-size: 2.5rem;
+        }
+
+        .about-content {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .contact-links {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+
+      /* Smooth Scrolling */
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="container">
+        <div class="logo">GN</div>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#portofolio">Portofolio</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Gabriella Caroline Prihayu Ningsih</h1>
+          <p>
+            UI/UX Designer creating intuitive and user-friendly digital
+            experiences
+          </p>
+          <a href="#portofolio" class="cta-button">View My Portofolio</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carousel Section -->
+    <div class="carousel">
+      <div class="carousel-track">
+        <div class="carousel-slide">
+          <img
+            src="img/1.jpg"
+            alt="Slide 1"
+          />
+        </div>
+        <div class="carousel-slide">
+          <img
+            src="img/2.jpg"
+            alt="Slide 2"
+          />
+        </div>
+        <div class="carousel-slide">
+          <img
+            src="img/3.jpg"
+            alt="Slide 3"
+          />
+        </div>
+      </div>
+      <button class="carousel-btn prev">&#10094;</button>
+      <button class="carousel-btn next">&#10095;</button>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+          <div class="about-image">👋</div>
+          <div class="about-text">
+            <h3>Hi!! I'm Gabriella</h3>
+            <p>
+              People usually call me Lala! I am a graduate of Computer and
+              Informatics Education from Universitas Sebelas Maret with a strong
+              interest in web development and UI/UX design. During my internship
+              at a software house, I worked as a database manager and controller
+              assistant, gaining valuable experience in PHP and Laravel-based
+              applications. I also served as Multimedia Coordinator in a student
+              organization, where I enhanced my communication skills and
+              developed engaging visual content.
+            </p>
+            <p>
+              With a passion for creating intuitive and aesthetically pleasing
+              digital experiences, I enjoy solving problems through code and
+              design while continuously learning new technologies and design
+              principles. I am currently seeking an opportunity as a junior web
+              developer or UI/UX designer where I can grow and contribute
+              meaningfully to real-world projects.
+            </p>
+            <div class="skills">
+              <span class="skill-tag">UI/UX Design</span>
+              <span class="skill-tag">Prototyping</span>
+              <span class="skill-tag">Canva</span>
+              <span class="skill-tag">Figma</span>
+              <span class="skill-tag">Website</span>
+              <span class="skill-tag">Web Enthusiast</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portofolio Section -->
+    <section id="portofolio" class="portofolio">
+      <div class="container">
+        <h2 class="section-title">My Portofolio</h2>
+        <div class="projects-grid">
+          <div class="project-card">
+            <div class="project-image">📱</div>
+            <div class="project-content">
+              <h3>Software House Website Design</h3>
+              <p>
+                A concept website for a fictional software house,
+                collaboratively designed by two programmers. Focused on
+                presenting company services with a clean, modern UI layout. This
+                project was created as a design exercise, not a production-ready
+                build.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">UI/UX Design</span>
+                <span class="project-tag">Web Design</span>
+                <span class="project-tag">Figma</span>
+              </div>
+              <a
+                href="https://mgsoftwarehouse.netlify.app"
+                target="_blank"
+                class="project-link-btn"
+                >View Project</a
+              >
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">💻</div>
+            <div class="project-content">
+              <h3>CRUD PHP Project</h3>
+              <p>
+                Simple data management web app using PHP Native and MySQL.
+                Developed to practice CRUD operations and database integration.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">PHP Native</span>
+                <span class="project-tag">MySQL</span>
+                <span class="project-tag">CRUD</span>
+              </div>
+              <a
+                href="https://github.com/GabriellaCarolinePN/php-crud"
+                target="_blank"
+                class="project-link-btn"
+                >View Project</a
+              >
+            </div>
+          </div>
+
+          <div class="project-card">
+            <div class="project-image">🎨</div>
+            <div class="project-content">
+              <h3>Laravel CRUD Project</h3>
+              <p>
+                Store inventory management website using Laravel and MySQL.
+                Focused on managing product data with efficient CRUD operations.
+              </p>
+              <div class="project-tags">
+                <span class="project-tag">Laravel</span>
+                <span class="project-tag">MySQL</span>
+                <span class="project-tag">CRUD</span>
+              </div>
+              <a
+                href="https://github.com/GabriellaCarolinePN/inventaris-toko-elektronik"
+                target="_blank"
+                class="project-link-btn"
+                >View Project</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+      <div class="container">
+        <h2 class="section-title">Let's Work Together</h2>
+        <div class="contact-content">
+          <p>
+            I'm always excited to take on new challenges and collaborate with
+            amazing people. Whether you have a project in mind or just want to
+            chat about design, I'd love to hear from you!
+          </p>
+          <div class="contact-links">
+            <a
+              href="mailto:gabriellacarolineprihayun@gmail.com"
+              class="contact-link"
+              target="_blank"
+              >Email Me</a
+            >
+            <a
+              href="https://linkedin.com/in/gabriella-caroline-pn"
+              class="contact-link"
+              target="_blank"
+              >LinkedIn</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p>&copy; 2025 Gabriella Caroline Prihayu Ningsih. Designed with ❤️</p>
+      </div>
+    </footer>
+
+    <script>
+      // Scroll effect for navigation
+      window.addEventListener("scroll", function () {
+        const nav = document.querySelector("nav");
+        if (window.scrollY > 100) {
+          nav.style.background = "rgba(255, 255, 255, 0.98)";
+        } else {
+          nav.style.background = "rgba(255, 255, 255, 0.95)";
+        }
+      });
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Carousel auto-play
+      const track = document.querySelector(".carousel-track");
+      const slides = Array.from(track.children);
+      const nextButton = document.querySelector(".carousel-btn.next");
+      const prevButton = document.querySelector(".carousel-btn.prev");
+      let currentIndex = 0;
+
+      function updateSlide(position) {
+        track.style.transform = `translateX(-${position * 100}%)`;
+      }
+
+      nextButton.addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateSlide(currentIndex);
+      });
+
+      prevButton.addEventListener("click", () => {
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        updateSlide(currentIndex);
+      });
+
+      // Auto-slide every 4 seconds
+      setInterval(() => {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateSlide(currentIndex);
+      }, 4000);
+    </script>
+  </body>
+</html>
